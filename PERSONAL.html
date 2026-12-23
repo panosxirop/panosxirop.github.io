@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panagiotis Xiropotamos — Bioinformatician & Biomedical Data Scientist</title>
+  <meta name="theme-color" content="#0e0e10">
+  <meta name="description" content="Panos Xiropotamos: Bioinformatician and Biomedical Data Scientist.">
+  <meta property="og:title" content="Panos Xiropotamos: Bioinformatician & Biomedical Data Scientist">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org",
+   "@type":"Person",
+   "name":"Panagiotis Xiropotamos",
+   "alternateName":"Panos Xiropotamos",
+   "jobTitle":"Bioinformatician & Biomedical Data Scientist",
+   "email":"mailto:panosxirop4@gmail.com",
+   "address":{"@type":"PostalAddress",
+              "addressLocality":"Athens",
+              "addressCountry":"GR"},
+   "alumniOf":["National and Kapodistrian University of Athens","University of Patras"],
+   "sameAs":["https://github.com/panosxirop",
+             "https://scholar.google.com/citations?user=ixPioqYAAAAJ&hl=en",
+             "https://www.linkedin.com/in/panagiotis-xiropotamos-b416bb203"]}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e10'/%3E%3Cpath d='M32 8v48' stroke='%2371717a' stroke-width='5'/%3E%3Cpath d='M32 14c18 0 18 12 18 20s0 12-18 16' stroke='%23fb923c' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0e0e10;
+      --bg-2: #18181b;
+      --cream: #f2f2f3;
+      --blue: #fdba74;
+      --dim: rgba(242, 242, 243, 0.68);
+      --faint: rgba(242, 242, 243, 0.45);
+      --line: rgba(242, 242, 243, 0.12);
+      --c-sky: #38bdf8;
+      --c-green: #4ade80;
+      --c-pink: #f472b6;
+      --c-orange: #fb923c;
+      --c-trunk: #71717a;
+      --now: #f97316;
+      --track: 380px;
+      --display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at 12% 0%, #1c1c20 0%, var(--bg) 46%) fixed;
+      background-color: var(--bg);
+      color: var(--cream);
+      font-family: var(--display);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--c-orange); color: var(--bg); }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(242, 242, 243, 0.2); border-radius: 10px; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+    section { scroll-margin-top: 72px; }
+    .wrap.wide { max-width: 1320px; }
+    .block { padding: 110px 0 20px; }
+
+    h2.title {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      max-width: 18ch;
+    }
+    .lede { color: var(--dim); max-width: 60ch; }
+
+    /* ---------- NAV ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(14, 14, 16, 0.78);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-in { max-width: 1180px; margin: 0 auto; padding: 0 28px; height: 64px; display: flex; align-items: center; gap: 24px; }
+    .brand { font-weight: 800; font-size: 1.1rem; text-decoration: none; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+    .brand-logo { width: 50px; height: 50px; display: grid; place-items: center; flex: none; }
+    .brand-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .brand-logo .fallback { display: none; width: 24px; height: 24px; }
+    .brand-logo.no-logo .fallback { display: block; }
+    .nav-links { display: flex; gap: 4px; margin-left: auto; }
+    .nav-links a { padding: 8px 14px; border-radius: 8px; color: var(--dim); text-decoration: none; font-size: 0.95rem; transition: color .2s, background .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--cream); background: rgba(242, 242, 243, 0.07); }
+    .nav-cv {
+      padding: 9px 18px; border-radius: 8px; background: var(--blue); color: var(--bg);
+      font-weight: 600; font-size: 0.92rem; text-decoration: none; transition: background .2s;
+    }
+    .nav-cv:hover { background: #fed7aa; }
+
+    /* ---------- HERO ---------- */
+    .hero { min-height: calc(100svh - 64px); display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 64px; align-items: center; padding-top: 40px; padding-bottom: 80px; }
+    [data-in] { opacity: 0; transform: translateY(16px); animation: in .7s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(var(--i, 0) * 90ms); }
+    @keyframes in { to { opacity: 1; transform: none; } }
+
+    .status {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 7px 16px; border-radius: 99px; border: 1px solid var(--line);
+      background: rgba(242, 242, 243, 0.04);
+      font-family: var(--mono); font-size: 0.82rem; margin-bottom: 26px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--now); animation: pulse 2s infinite; flex: none; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, .7); } 70% { box-shadow: 0 0 0 7px rgba(249, 115, 22, 0); } 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); } }
+
+    .hero h1 { font-size: clamp(2.7rem, 6.2vw, 4.9rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; margin-bottom: 18px; }
+    .hero .role { font-size: clamp(1.15rem, 2vw, 1.45rem); color: var(--blue); font-weight: 500; margin-bottom: 26px; }
+    .hero .intro { color: var(--dim); max-width: 54ch; margin-bottom: 30px; font-size: 1.12rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+    .chips li { font-size: 0.88rem; padding: 5px 13px; border: 1px solid var(--line); border-radius: 99px; color: var(--dim); }
+    .hero .chips { margin-bottom: 40px; }
+
+    .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 44px; }
+    .btn { padding: 13px 28px; border-radius: 10px; font-weight: 600; text-decoration: none; transition: transform .25s, background .25s, border-color .25s; display: inline-flex; align-items: center; }
+    .btn-primary { background: var(--blue); color: var(--bg); }
+    .btn-primary:hover { background: #fed7aa; transform: translateY(-3px); }
+    .btn-ghost { border: 1px solid rgba(242, 242, 243, 0.3); }
+    .btn-ghost:hover { border-color: var(--cream); background: rgba(242, 242, 243, 0.07); transform: translateY(-3px); }
+
+    .socials { display: flex; gap: 26px; font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.04em; }
+    .socials a { color: var(--faint); text-decoration: none; display: flex; gap: 6px; transition: color .25s; }
+    .socials a::before { content: '/>'; color: var(--blue); opacity: 0; transform: translateX(-8px); transition: all .25s; }
+    .socials a:hover { color: var(--cream); }
+    .socials a:hover::before { opacity: 1; transform: none; }
+
+    .portrait { position: relative; justify-self: end; width: 100%; max-width: 400px; border-radius: 22px; background: linear-gradient(160deg, #1d1d21, #131316); border: 1px solid var(--line); overflow: hidden; box-shadow: 0 30px 70px rgba(0, 0, 0, .5); }
+    .portrait img { display: block; width: 100%; height: auto; }
+    .portrait::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--c-sky) 0 25%, var(--c-green) 25% 50%, var(--c-pink) 50% 75%, var(--c-orange) 75%); }
+    .monogram { display: none; aspect-ratio: 4 / 5; place-items: center; font-weight: 800; font-size: 6rem; letter-spacing: -0.04em; color: var(--blue); }
+    .portrait.no-img .monogram { display: grid; }
+
+    /* ---------- METRO PATH ---------- */
+    .metro { position: relative; margin-top: 56px; min-height: 600px; }
+    #metro-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
+
+    /* column titles sit symmetrically either side of the "now" pill, level with the edge of the cards */
+    .col-label { position: absolute; top: 0; height: 38px; display: flex; align-items: center; z-index: 1; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .col-label.l { right: calc(50% + var(--track) / 2); }
+    .col-label.r { left: calc(50% + var(--track) / 2); }
+    .now { position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 1; display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 16px; border-radius: 99px; background: var(--bg-2); border: 1px solid var(--line); font-family: var(--mono); font-size: 0.8rem; white-space: nowrap; }
+
+    .card {
+      position: absolute; z-index: 1; width: 440px;
+      padding: 20px 24px 10px; border-radius: 14px;
+      border: 1px solid var(--line); background: rgba(242, 242, 243, 0.035);
+      cursor: pointer;
+      transition: background .25s, border-color .25s, box-shadow .3s;
+    }
+    .card:hover { background: rgba(242, 242, 243, 0.065); border-color: color-mix(in srgb, var(--c) 65%, transparent); }
+    .card.open { background: var(--bg-2); border-color: var(--c); box-shadow: 0 26px 60px rgba(0, 0, 0, .55); }
+    .anchor { position: absolute; top: 33px; width: 0; height: 0; }
+    .card.left .anchor { right: 0; }
+    .card.right .anchor { left: 0; }
+
+    .chip { display: inline-block; font-family: var(--mono); font-size: 0.8rem; font-weight: 600; color: var(--bg); background: var(--c); padding: 3px 10px; border-radius: 5px; margin-bottom: 12px; }
+    .card h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .card .org { color: var(--dim); font-size: 0.98rem; margin-bottom: 4px; }
+    .card .sum { margin-top: 12px; font-size: 0.98rem; color: rgba(242, 242, 243, 0.86); line-height: 1.6; }
+    .card .sum em { color: var(--cream); }
+
+    .more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+    .card.open .more { grid-template-rows: 1fr; }
+    .more-inner { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility .35s; }
+    .card.open .more-inner { visibility: visible; }
+    .more-inner p { margin-top: 12px; font-size: 0.96rem; color: var(--dim); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-top: 16px; }
+    .tags li { font-size: 0.8rem; padding: 3px 10px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); color: var(--cream); }
+
+    .toggle { display: inline-flex; gap: 8px; align-items: center; margin-top: 8px; padding: 6px 0; background: none; border: 0; color: var(--blue); font-family: var(--mono); font-size: 0.78rem; cursor: pointer; }
+    .toggle .ic { display: inline-block; width: 1em; text-align: center; transition: transform .3s; }
+    .card.open .toggle .ic { transform: rotate(45deg); }
+
+    /* svg state */
+    .branch { transition: opacity .25s; }
+    .has-active .branch:not(.on) { opacity: .16; }
+    .branch .node { transition: r .2s; }
+    .branch.on .node { r: 10; }
+
+    /* ---------- PUBLICATIONS ---------- */
+    .pubs { margin-top: 46px; border-top: 1px solid var(--line); }
+    .pub { display: grid; grid-template-columns: 110px 1fr; gap: 24px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+    .pub .yr { font-family: var(--mono); color: var(--blue); font-size: 0.95rem; padding-top: 4px; }
+    .pub h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; margin-bottom: 8px; max-width: 46ch; }
+    .pub .au { color: var(--dim); font-size: 0.98rem; margin-bottom: 16px; }
+    .pub .au strong { color: var(--cream); font-weight: 700; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .links a { font-family: var(--mono); font-size: 0.8rem; text-decoration: none; padding: 6px 12px; border: 1px solid rgba(242, 242, 243, 0.22); border-radius: 6px; transition: all .2s; }
+    .links a:hover { background: var(--cream); color: var(--bg); }
+
+    .pub .venue { color: var(--dim); font-size: 0.95rem; margin-bottom: 14px; }
+    .posters { margin-top: 44px; }
+    .posters h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
+    .posters ul { list-style: none; display: grid; gap: 10px; color: var(--dim); font-size: 0.98rem; }
+    .posters li { padding-left: 18px; position: relative; }
+    .posters li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 8px; height: 2px; background: var(--blue); }
+    .posters li strong { color: var(--cream); font-weight: 600; }
+
+    /* ---------- SKILLS ---------- */
+    .skills { margin-top: 46px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    .skills h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
+
+    .extras { margin-top: 56px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
+    .extras h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
+    .extras ul { list-style: none; display: grid; gap: 10px; color: var(--dim); font-size: 0.98rem; }
+    .extras li strong { color: var(--cream); font-weight: 600; }
+
+    /* ---------- CONTACT ---------- */
+    .contact { padding-bottom: 110px; }
+    .mail { display: inline-block; margin: 26px 0 22px; font-size: clamp(1.4rem, 3.6vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; text-decoration: none; border-bottom: 3px solid var(--blue); }
+    .mail:hover { color: var(--blue); }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .copy { font-family: var(--mono); font-size: 0.8rem; padding: 8px 14px; border-radius: 6px; border: 1px solid rgba(242, 242, 243, 0.25); background: none; color: var(--cream); cursor: pointer; transition: all .2s; }
+    .copy:hover { background: var(--cream); color: var(--bg); }
+
+    footer { border-top: 1px solid var(--line); padding: 30px 0; font-family: var(--mono); font-size: 0.82rem; color: var(--faint); }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 860px) {
+      :root { --track: 100px; }
+      .nav-links { display: none; }
+      .nav-cv { margin-left: auto; }
+      .hero { grid-template-columns: 1fr; gap: 44px; padding-top: 50px; }
+      .portrait { justify-self: start; max-width: 320px; }
+      .focus, .skills, .extras { grid-template-columns: 1fr; gap: 32px; }
+      .block { padding-top: 80px; }
+
+      .col-label { display: none; }
+      .now { left: var(--track); transform: none; }
+      .card.left .anchor, .card.right .anchor { left: 0; right: auto; }
+
+      .pub { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      [data-in] { animation: none; opacity: 1; transform: none; }
+      .dot { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* ================= REDESIGN LAYER (metro map rules above are untouched) ================= */
+    :root { --display: 'Sora', system-ui, sans-serif; }
+    body {
+      font-size: 1rem; line-height: 1.7;
+      background:
+        radial-gradient(900px 520px at 88% -4%, rgba(251,146,60,.09), transparent 62%),
+        radial-gradient(760px 520px at -4% 38%, rgba(255,255,255,.035), transparent 60%),
+        var(--bg) fixed;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image: radial-gradient(rgba(242,242,243,.075) 1px, transparent 1.3px); background-size: 28px 28px;
+      -webkit-mask-image: linear-gradient(#000 20%, transparent 95%); mask-image: linear-gradient(#000 20%, transparent 95%);
+    }
+    .brand { font-weight: 700; }
+    .nav-cv { transition: background .2s, box-shadow .3s; }
+    .nav-cv:hover { box-shadow: 0 0 0 4px rgba(251,146,60,.22); }
+    .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; overflow: hidden; }
+    .progress i { display: block; height: 100%; clip-path: inset(0 100% 0 0);
+      background: linear-gradient(90deg, var(--c-sky) 0 25%, var(--c-green) 25% 50%, var(--c-pink) 50% 75%, var(--c-orange) 75%); }
+
+    /* hero */
+    .hero { position: relative; }
+    .hero > * { position: relative; z-index: 1; }
+    .hero > .helix { position: absolute; z-index: 0; right: -70px; top: 50%; height: min(760px, 100%); aspect-ratio: 300 / 700; transform: translateY(-50%); opacity: .6; pointer-events: none;
+      -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+    .hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
+    .hero .role { font-weight: 500; }
+    .portrait { border-radius: 18px; max-width: 400px; aspect-ratio: 1 / 1; background: #0e0e10; border: 1px solid rgba(242,242,243,.16); }
+    .portrait img { height: 100%; object-fit: cover; transform: scale(1.06); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+    .portrait::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent 62%, rgba(14,14,16,.65)); }
+    .portrait::after { z-index: 2; height: 8px; background: repeating-linear-gradient(90deg, var(--c-sky) 0 16px, var(--c-green) 16px 32px, var(--c-pink) 32px 48px, var(--c-orange) 48px 64px); background-size: 64px 100%; animation: strip 3s linear infinite; }
+    @keyframes strip { to { background-position: 64px 0; } }
+    .btn { position: relative; overflow: hidden; }
+    .btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s; }
+    .btn-primary:hover::after { transform: translateX(120%); }
+
+    /* sequence ticker: A C G T take the four metro line colours */
+    .seq { margin-top: 20px; border-block: 1px solid var(--line); overflow: hidden; white-space: nowrap; font-family: var(--mono); font-size: .95rem; letter-spacing: .6em; padding: 14px 0;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+    .seq-track { display: inline-block; animation: seq 70s linear infinite; }
+    .seq b { font-weight: 500; opacity: .8; }
+    .seq .a { color: var(--c-sky); } .seq .c { color: var(--c-green); } .seq .g { color: var(--c-pink); } .seq .t { color: var(--c-orange); }
+    @keyframes seq { to { transform: translateX(-50%); } }
+
+    /* section markers use the metro line colours */
+    h2.title::before { content: ''; display: block; width: 54px; height: 6px; border-radius: 3px; margin-bottom: 22px; background: var(--tc, var(--c-orange)); box-shadow: 0 0 22px color-mix(in srgb, var(--tc, var(--c-orange)) 60%, transparent); }
+    #path .title { --tc: var(--c-green); } #publications .title { --tc: var(--c-pink); } #skills .title { --tc: var(--c-orange); }
+    h2.title { font-weight: 700; letter-spacing: -.03em; }
+
+    .focus article { padding: 26px 24px 28px; border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 14px; transition: transform .35s, border-color .35s;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, -30%), color-mix(in srgb, var(--c) 16%, transparent), transparent 70%), rgba(242,242,243,.025); }
+    .focus article:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 55%, transparent); }
+
+    /* publications */
+    .pub { --c: var(--c-sky); position: relative; padding: 32px 22px; transition: background .3s; }
+    .pub:nth-child(2) { --c: var(--c-green); } .pub:nth-child(3) { --c: var(--c-pink); } .pub:nth-child(4) { --c: var(--c-orange); }
+    .pub::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); transform: scaleY(0); transform-origin: top; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+    .pub:hover::before { transform: scaleY(1); }
+    .pub:hover { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 9%, transparent), transparent 70%); }
+    .pub .yr { font-family: var(--display); font-weight: 700; font-size: 1.9rem; line-height: 1; letter-spacing: -.03em; padding-top: 2px; color: transparent; -webkit-text-stroke: 1.2px var(--c); }
+    .links a:hover { background: var(--c); border-color: var(--c); color: var(--bg); }
+
+    /* skills */
+    .skills > div { --c: var(--c-sky); padding: 24px; border: 1px solid var(--line); border-radius: 14px;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, -30%), color-mix(in srgb, var(--c) 13%, transparent), transparent 70%), rgba(242,242,243,.025); }
+    .skills > div:nth-child(2) { --c: var(--c-green); } .skills > div:nth-child(3) { --c: var(--c-pink); }
+    .skills h3 { display: flex; align-items: center; gap: 10px; }
+    .skills h3::before { content: ''; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--c); flex: none; }
+    .chips li { transition: border-color .25s, color .25s, transform .25s; }
+    .skills .chips li:hover { border-color: var(--c); color: var(--cream); transform: translateY(-2px); }
+
+    /* contact */
+    .panel { position: relative; overflow: hidden; padding: clamp(32px, 6vw, 72px); border: 1px solid var(--line); border-radius: 24px;
+      background: linear-gradient(135deg, rgba(251,146,60,.09), transparent 50%), rgba(242,242,243,.025); }
+    .panel::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: repeating-linear-gradient(90deg, var(--c-sky) 0 16px, var(--c-green) 16px 32px, var(--c-pink) 32px 48px, var(--c-orange) 48px 64px); }
+    .panel::after { content: ''; position: absolute; right: -110px; bottom: -110px; width: 340px; height: 340px; border-radius: 50%; border: 26px solid rgba(251,146,60,.07); box-shadow: 0 0 0 52px rgba(251,146,60,.035); pointer-events: none; }
+    .panel > * { position: relative; z-index: 1; }
+    .mail { border-bottom: 0; padding-bottom: 4px; background: linear-gradient(var(--blue), var(--blue)) 0 100% / 100% 3px no-repeat; transition: background-size .4s, color .3s; }
+    .mail:hover { color: var(--bg); background-size: 100% 100%; }
+
+    /* one-time reveal (class removed from the element after it plays) */
+    .rv { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+    .rv.in { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) { .hero > .helix { display: none; } .pub { padding: 26px 8px; } .panel { border-radius: 18px; } }
+    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .seq-track, .portrait::after { animation: none; } }
+
+    /* ================= ROUND 2: one accent, ring pattern, projects, posters ================= */
+    :root { --accent: #fb923c; --accent-2: #fdba74; }
+    ::selection { background: var(--accent); color: var(--bg); }
+    body::before { display: none; }
+    .bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 85% 85% at 74% 38%, #000 0, rgba(0,0,0,.6) 55%, rgba(0,0,0,.2) 100%);
+      mask-image: radial-gradient(ellipse 85% 85% at 74% 38%, #000 0, rgba(0,0,0,.6) 55%, rgba(0,0,0,.2) 100%); }
+    .progress i, .portrait::after { background: linear-gradient(90deg, var(--accent), #fdba74); animation: none; }
+    .panel::before { background: linear-gradient(90deg, var(--accent), #fdba74); }
+    #path .title, #publications .title, #skills .title, #projects .title { --tc: var(--accent); }
+    .pub, .pub:nth-child(n) { --c: var(--accent); }
+    .skills > div, .skills > div:nth-child(n) { --c: var(--accent); }
+    .extras > div { --c: var(--accent); }
+
+    .projects { margin-top: 46px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .proj { --c: var(--accent); display: flex; flex-direction: column; padding: 26px 26px 22px; border: 1px solid var(--line); border-radius: 14px; transition: border-color .3s, transform .35s;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -30%), rgba(251,146,60,.13), transparent 70%), rgba(242,242,243,.025); }
+    .proj:hover { border-color: rgba(251,146,60,.5); transform: translateY(-4px); }
+    .proj .role { font-family: var(--mono); font-size: .78rem; color: var(--accent); margin-bottom: 8px; }
+    .proj h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+    .proj p { color: var(--dim); font-size: .97rem; margin: 10px 0 4px; }
+    .proj .tags { margin-top: auto; padding-top: 14px; }
+    .proj .links { margin-top: 18px; }
+
+    .posters li { padding-left: 0; } .posters li::before { display: none; }
+    .poster-list { margin-top: 14px; }
+    .poster-btn { width: 100%; display: flex; align-items: center; gap: 18px; padding: 16px 18px; text-align: left; font: inherit; color: var(--cream); cursor: pointer;
+      border: 1px solid var(--line); border-radius: 12px; background: rgba(242,242,243,.025); transition: border-color .25s, background .25s, transform .25s; }
+    .poster-btn:hover { border-color: rgba(251,146,60,.55); background: rgba(251,146,60,.07); transform: translateX(4px); }
+    .poster-btn .pi { width: 30px; height: 30px; flex: none; color: var(--accent); }
+    .poster-btn .pt { flex: 1; font-size: .97rem; color: var(--dim); }
+    .poster-btn .pt strong { color: var(--cream); font-weight: 600; }
+    .poster-btn small { display: block; margin-top: 4px; font-family: var(--mono); font-size: .78rem; color: var(--faint); }
+    .poster-btn .pv { font-family: var(--mono); font-size: .8rem; color: var(--accent-2); white-space: nowrap; }
+
+    #poster-modal { width: min(1000px, 94vw); height: min(90vh, 1200px); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-2); color: var(--cream); overflow: hidden; }
+    #poster-modal[open] { display: flex; flex-direction: column; animation: pm .3s cubic-bezier(.2,.7,.2,1); }
+    #poster-modal::backdrop { background: rgba(8,8,10,.82); backdrop-filter: blur(6px); }
+    @keyframes pm { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+    .pm-bar { display: flex; align-items: center; gap: 16px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+    #pm-title { flex: 1; font-weight: 600; }
+    #pm-open { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; }
+    #pm-close { background: none; border: 0; color: var(--cream); font-size: 1.8rem; line-height: 1; cursor: pointer; padding: 0 6px; }
+    .pm-body { flex: 1; min-height: 0; overflow: auto; display: grid; place-items: center; background: #0a0a0c; }
+    .pm-body iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+    .pm-body img { max-width: 100%; height: auto; display: block; }
+    .pm-miss { color: var(--dim); padding: 40px; }
+
+    @media (max-width: 860px) { .projects { grid-template-columns: 1fr; } .poster-btn .pv { display: none; } }
+    @media (prefers-reduced-motion: reduce) { #poster-modal[open] { animation: none; } }
+  </style>
+</head>
+<body>
+  <canvas class="bg" id="bg-base" aria-hidden="true"></canvas>
+  <canvas class="bg" id="bg-twinkle" aria-hidden="true"></canvas>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="progress" aria-hidden="true"><i></i></div>
+    <div class="nav-in">
+      <a class="brand" href="#top">
+        <span class="brand-logo">
+          <img src="content/logo.svg" alt="" onerror="this.parentElement.classList.add('no-logo'); this.remove();">
+          <svg class="fallback" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1v20" stroke="#71717a" stroke-width="3"/><path d="M11 4c8 0 8 5 8 8s0 5-8 7" stroke="#fb923c" stroke-width="3" fill="none"/></svg>
+        </span>
+        Panos Xiropotamos
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#path">Education & experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#skills">What I work with</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="wrap hero" aria-label="Introduction">
+      <div>
+        <div class="status" data-in style="--i:0"><span class="dot"></span>Currently: National Military Service</div>
+        <h1 data-in style="--i:1">Panagiotis Xiropotamos</h1>
+        <p class="role" data-in style="--i:2">Bioinformatician &amp; Biomedical Data Scientist</p>
+        <p class="intro" data-in style="--i:3">Data scientist with a biology background — focused on uncovering what’s already buried in messy experimental data.</p>
+        <ul class="chips" data-in style="--i:4">
+          <li>Explainable AI</li>
+          <li>Genomics</li>
+          <li>Gene Regulatory Networks</li>
+          <li>Reproducible Science</li>
+          <li>Single-Cell</li>
+          <li>Databases</li>
+        </ul>
+        <div class="btns" data-in style="--i:5">
+          <a class="btn btn-primary" href="#path">Education &amp; experience</a>
+        </div>
+        <div class="socials" data-in style="--i:6">
+          <a href="https://github.com/panosxirop" target="_blank" rel="noopener">GITHUB</a>
+          <a href="https://scholar.google.com/citations?user=ixPioqYAAAAJ&hl=en" target="_blank" rel="noopener">SCHOLAR</a>
+          <a href="https://www.linkedin.com/in/panagiotis-xiropotamos-b416bb203" target="_blank" rel="noopener">LINKEDIN</a>
+        </div>
+      </div>
+
+      <div class="portrait" data-in style="--i:3">
+        <img src="content/panos.jpeg" width="960" height="960" alt="Portrait of Panagiotis Xiropotamos" onerror="this.parentElement.classList.add('no-img'); this.remove();">
+        <span class="monogram" aria-hidden="true">PX</span>
+      </div>
+    </section>
+
+
+    <!-- PATH: THE METRO MAP -->
+    <section id="path" class="block">
+      <div class="wrap wide">
+        <h2 class="title">Education &amp; experience</h2>
+        <p class="lede">2018 to now..</p>
+
+        <div class="metro" id="metro">
+          <svg id="metro-svg" aria-hidden="true"></svg>
+
+          <span class="col-label l">Education</span>
+          <span class="col-label r">Research &amp; work</span>
+          <div class="now"><span class="dot"></span>Now</div>
+
+          <article class="card right" data-id="military" data-lane="R1" data-color="#e5c77c" data-start="2026-02" data-end="2026-11">
+            <span class="anchor"></span>
+            <span class="chip">Feb 2026 – Now</span>
+            <h3>National Military Service</h3>
+            <p class="org">Hellenic Armed Forces</p>
+            <div class="more"><div class="more-inner">
+              <p class="sum">Mandatory military service. Serving as an administrative assistant in a military hospital personnel office—handling records, workflows, and day-to-day coordination.</p>
+              
+              <ul class="tags"><li>Expected completion: Jan 2027</li></ul>
+            </div></div>
+            <button class="toggle" type="button" aria-expanded="false"><span class="ic" aria-hidden="true">+</span><span class="tg-text">Show details</span></button>
+          </article>
+          <article class="card right" data-id="athena" data-lane="R2" data-color="#ef4444" data-start="2025-02" data-end="2025-12" data-to="pasteur-rem">
+            <span class="anchor"></span>
+            <span class="chip">Feb 2025 – Dec 2025</span>
+            <h3>Bioinformatics Research Assistant</h3>
+            <p class="org">Athena Research and Innovation Center</p>
+            <div class="more"><div class="more-inner">
+              <p class="sum">Developed <strong>CNNAMON</strong>, an interpretable CNN framework for deciphering transcription factor dynamics from ChIP-seq and ATAC-seq data.</p>
+              <p>Built Explainable AI modules that translate learned network filters into motifs, and contributed to the preprocessing and clustering workflows for an internal single-cell project.</p>
+            </div></div>
+            <button class="toggle" type="button" aria-expanded="false"><span class="ic" aria-hidden="true">+</span><span class="tg-text">Show details</span></button>
+          </article>
+          <article class="card right" data-id="pasteur-rem" data-lane="R1" data-color="#6366f1" data-start="2025-09" data-end="2025-12">
+            <span class="anchor"></span>
+            <span class="chip">Sep 2025 – Dec 2025</span>
+            <h3>Bioinformatics Research Assistant</h3>
+            <p class="org">Hellenic Pasteur Institute (DianaLab)</p>
+            <div class="more"><div class="more-inner">
+            <p class="sum">Second period at DianaLab, contributing primarily to the <strong>DIANA-miRGen v5</strong> database release.</p>
+            <p>Focused on the experimentally validated transcription factor binding sites (TFBS) in the database—curating, integrating, and preparing the binding data for the updated release.</p>
+            <ul class="tags"><li>DIANA-miRGen v5</li><li>TFBS</li><li>Databases</li></ul>
+            </div></div>
+            <button class="toggle" type="button" aria-expanded="false"><span class="ic" aria-hidden="true">+</span><span class="tg-text">Show details</span></button>
+          </article>
+          <article class="card left" data-id="uoa" data-lane="L1" data-color="#5ba4e5" data-start="2022-10" data-end="2024-10" data-to="thessaly">
+            <span class="anchor"></span>
+            <span class="chip">Oct 2022 – Oct 2024</span>
+            <h3>MSc in Data Science and Information Technologies</h3>
+            <p class="org">National and Kapodistrian University of Athens</p>
+            <div class="more"><div class="more-inner">
+            <p class="sum">Specialization in Biomedical Data Science and Bioinformatics. Graduated with honors.</p>
+            <p>Built a solid technical foundation in machine learning, algorithms, linear algebra, databases, and data visualization.</p>
+            <p><strong>Thesis:</strong> <em>“Deciphering transcription factor interactions through deep learning interpretation”</em>. Supervisors: Dr G. K. Georgakilas and Dr Th. Dalamagas.</p>
+            <ul class="tags"><li>Machine learning</li><li>Algorithms</li><li>Databases</li><li>Data visualization</li></ul>
+            </div></div>
+            <button class="toggle" type="button" aria-expanded="false"><span class="ic" aria-hidden="true">+</span><span class="tg-text">Show details</span></button>
+          </article>
+          <article class="card right" data-id="pasteur" data-lane="R1" data-color="#6366f1" data-start="2024-02" data-end="2024-09">
+            <span class="anchor"></span>
+            <span class="chip">Feb 2024 – Sep 2024</span>
+            <h3>Bioinformatics Research Assistant</h3>
+            <p class="org">Hellenic Pasteur Institute (DianaLab)</p>
+            <div class="more"><div class="more-inner">
+              <p class="sum">Contributed to the construction and analysis of gene regulatory networks (GRNs) by integrating gene expression, transcription factor binding and DNA methylation data.</p>
+              <p>Developed custom graph analysis algorithms for pattern extraction and network maintenance.</p>
+              <ul class="tags"><li>GRNs</li><li>Graph algorithms</li><li>DNA methylation</li><li>TF binding</li></ul>
+            </div></div>
+            <button class="toggle" type="button" aria-expanded="false"><span class="ic" aria-hidden="true">+</span><span class="tg-text">Show details</span></button>
+          </article>
+          <article class="card right" data-id="thessaly" data-lane="R1" data-color="#d9534f" data-start="2023-05" data-end="2023-09">
+            <span class="anchor"></span>
+            <span class="chip">May 2023 – Sep 2023</span>
+            <h3>Research Assistant (Remote)</h3>
+            <p class="org">University of Thessaly</p>
+            <div class="more"><div class="more-inner">
+              <p class="sum">Provided bioinformatics support for an ongoing computational biology research project (ERMIS).</p>
+              
+              <ul class="tags"><li>Computational biology</li><li>Remote</li></ul>
+            </div></div>
+            <button class="toggle" type="button" aria-expanded="false"><span class="ic" aria-hidden="true">+</span><span class="tg-text">Show details</span></button>
+          </article>
+          <article class="card right" data-id="geneticslab" data-lane="R1" data-color="#7fa3d4" data-start="2021-09" data-end="2022-09" data-to="fleming">
+            <span class="anchor"></span>
+            <span class="chip">Sep 2021 – Sep 2022</span>
+            <h3>Undergraduate Research Assistant, Thesis Project</h3>
+            <p class="org">GeneticsLab, University of Patras</p>
+            <div class="more"><div class="more-inner">
+              <p class="sum">Developed <strong>aPEAch</strong>, an automated end-to-end pipeline for ATAC-, ChIP- and mRNA-seq analysis.</p>
+              <p>Modeled the chromatin state during T-cell differentiation by designing and training a variety of deep learning architectures.</p>
+              <ul class="tags"><li>aPEAch</li><li>Deep learning</li><li>Chromatin state</li><li>ATAC-seq</li><li>ChIP-seq</li></ul>
+            </div></div>
+            <button class="toggle" type="button" aria-expanded="false"><span class="ic" aria-hidden="true">+</span><span class="tg-text">Show details</span></button>
+          </article>
+          <article class="card right" data-id="sgourou" data-lane="R2" data-color="#db2777" data-start="2021-09" data-end="2022-09" data-to="fleming">
+            <span class="anchor"></span>
+            <span class="chip">Sep 2021 – Sep 2022</span>
+            <h3>Research Contribution</h3>
+            <p class="org">SgourouLab, Hellenic Open University</p>
+            <div class="more"><div class="more-inner">
+              <p class="sum">Conducted bioinformatics analysis on miRNA and ChIP-seq datasets, focusing on erythropoiesis and transcriptional repression mechanisms.</p>
+              
+              <ul class="tags"><li>miRNA</li><li>ChIP-seq</li><li>Erythropoiesis</li></ul>
+            </div></div>
+            <button class="toggle" type="button" aria-expanded="false"><span class="ic" aria-hidden="true">+</span><span class="tg-text">Show details</span></button>
+          </article>
+          <article class="card left" data-id="patras-bsc" data-lane="L1" data-color="#eab308" data-start="2018-09" data-end="2022-09" data-to="fleming">
+            <span class="anchor"></span>
+            <span class="chip">Sep 2018 – Sep 2022</span>
+            <h3>BSc in Biology</h3>
+            <p class="org">University of Patras</p>
+            <div class="more"><div class="more-inner">
+            <p class="sum">Built a solid foundation in molecular biology, genetics, cell biology, biochemistry, and bioinformatics, alongside marine, plant and evolutionary biology.</p>
+            <p><strong>Thesis:</strong> <em>“Modeling the chromatin state during T-cell differentiation using deep learning”</em>. Supervisors: Dr G. K. Georgakilas and Dr I. Vasilopoulos.</p>
+            <ul class="tags"><li>Molecular biology</li><li>Genetics</li><li>Chromatin</li></ul>
+            </div></div>
+            <button class="toggle" type="button" aria-expanded="false"><span class="ic" aria-hidden="true">+</span><span class="tg-text">Show details</span></button>
+          </article>
+          <article class="card right" data-id="fleming" data-lane="R3" data-color="#e11d48" data-start="2022-07" data-end="2022-08">
+            <span class="anchor"></span>
+            <span class="chip">Jul 2022 – Aug 2022</span>
+            <h3>Bioinformatics &amp; Genomics Intern</h3>
+            <p class="org">B.S.R.C. “Alexander Fleming”</p>
+            <div class="more"><div class="more-inner">
+              <p class="sum">Acquired hands-on wet-lab experience in Next Generation Sequencing (NGS) library preparation and quality control.</p>
+              <p>Followed the full workflow end to end—from biological samples through sequencing and downstream bioinformatics analysis to final results.</p>
+              <ul class="tags"><li>NGS</li><li>Library preparation</li><li>Quality control</li></ul>
+            </div></div>
+            <button class="toggle" type="button" aria-expanded="false"><span class="ic" aria-hidden="true">+</span><span class="tg-text">Show details</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="block">
+      <div class="wrap">
+        <h2 class="title">Projects</h2>
+        <p class="lede">Software and databases I have built and contributed to.</p>
+        <div class="projects">
+          <article class="proj">
+            <span class="role">Developer</span>
+            <h3>CNNAMON</h3>
+            <p>An interpretable convolutional neural network that deciphers transcription factor dynamics from ChIP-seq and ATAC-seq data. Explainability modules turn learned filters into motifs.</p>
+            <ul class="tags"><li>CNNs</li><li>Explainable AI</li><li>ChIP-seq</li><li>ATAC-seq</li></ul>
+            <div class="links"><a href="https://github.com/GeorgakilasLab/CNNAMON" target="_blank" rel="noopener">Code</a></div>
+          </article>
+          <article class="proj">
+            <span class="role">Developer</span>
+            <h3>aPEAch</h3>
+            <p>An open-source pipeline for end-to-end analysis of ATAC-, ChIP- and RNA-seq data.</p>
+            <ul class="tags"><li>NGS pipeline</li><li>Epigenomics</li><li>Python</li></ul>
+            <div class="links"><a href="https://gitlab.com/a5465/apeach" target="_blank" rel="noopener">Code</a><a href="https://doi.org/10.3390/biology13070492" target="_blank" rel="noopener">Paper</a></div>
+          </article>
+          <article class="proj">
+            <span class="role">Contributor</span>
+            <h3>bMINTY</h3>
+            <p>Tool for management of high-throughput sequencing analysis results and their metadata.</p>
+            <ul class="tags"><li>Metadata</li><li>Reproducibility</li><li>NGS</li></ul>
+            <div class="links"><a href="https://github.com/GeorgakilasLab/bMINTY" target="_blank" rel="noopener">Code</a><a href="https://academic.oup.com/nargab/article/8/3/lqag081/8742156" target="_blank" rel="noopener">Paper</a></div>
+          </article>
+          <article class="proj">
+            <span class="role">Contributor</span>
+            <h3>DIANA-miRGen v5</h3>
+            <p>A database of transcription start sites and transcriptional regulation of miRNAs in human and mouse.</p>
+            <ul class="tags"><li>miRNA</li><li>TSS</li><li>Database</li></ul>
+            <div class="links"><a href="http://microrna.gr/mirgenv5/" target="_blank" rel="noopener">Database</a><a href="https://doi.org/10.1093/nar/gkag1084" target="_blank" rel="noopener">Paper</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications" class="block">
+      <div class="wrap">
+        <h2 class="title">Publications</h2>
+        <div class="pubs">
+          <article class="pub">
+            <span class="yr">2026</span>
+            <div>
+              <h3>DIANA-miRGen v5: TSS characterization and transcriptional regulation of miRNAs in human and mouse</h3>
+              <p class="au">S. Giannoukakos, M. Miliotis, A. Bouloutsos, <strong>P. Xiropotamos</strong>, R. Guigó, G. K. Georgakilas, A. G. Hatzigeorgiou</p>
+              <p class="venue"><em>Nucleic Acids Research</em></p>
+              <div class="links">
+                <a href="https://doi.org/10.1093/nar/gkag1084" target="_blank" rel="noopener">Paper</a>
+                <a href="http://microrna.gr/mirgenv5/" target="_blank" rel="noopener">Database</a>
+              </div>
+            </div>
+          </article>
+          <article class="pub">
+            <span class="yr">2026</span>
+            <div>
+              <h3>bMINTY: enabling reproducible management of high-throughput sequencing analysis results and their metadata</h3>
+              <p class="au">K. Kapelios, H. Manousaki, V. Kotsira, Ch. Sinnis, <strong>P. Xiropotamos</strong>, T. Dalamagas, G. K. Georgakilas⁠</p>
+              <p class="venue"><em>NAR Genomics and Bioinformatics</em></p>
+              <div class="links">
+                <a href="https://doi.org/10.1093/nargab/lqag081" target="_blank" rel="noopener">Paper</a>
+                <a href="https://github.com/GeorgakilasLab/bMINTY" target="_blank" rel="noopener">Tool</a>
+              </div>
+            </div>
+          </article>
+          <article class="pub">
+            <span class="yr">2025</span>
+            <div>
+              <h3>Transcriptome-wide analyses delineate the genetic architecture of expression variation in atopic dermatitis</h3>
+              <p class="au">C. Antonatos, D. Mitsoudi, A. Pontikas, A. Akritidis, <strong>P. Xiropotamos</strong>, G. K. Georgakilas, S. Georgiou, A. Tsiogka, S. Gregoriou, K. Grafanaki, Y. Vasilopoulos</p>
+              <p class="venue"><em>Human Genetics and Genomics Advances</em></p>
+              <div class="links">
+                <a href="https://www.cell.com/hgg-advances/fulltext/S2666-2477(25)00025-9" target="_blank" rel="noopener">Paper</a>
+              </div>
+            </div>
+          </article>
+          <article class="pub">
+            <span class="yr">2024</span>
+            <div>
+              <h3>aPEAch: Automated Pipeline for End-to-End Analysis of Epigenomic and Transcriptomic Data</h3>
+              <p class="au"><strong>P. Xiropotamos</strong>, F. Papageorgiou, H. Manousaki, Ch. Sinnis, C. Antonatos, Y. Vasilopoulos, G. K. Georgakilas</p>
+              <p class="venue"><em>Biology</em></p>
+              <div class="links">
+                <a href="https://doi.org/10.3390/biology13070492" target="_blank" rel="noopener">Paper</a>
+                <a href="https://gitlab.com/a5465/apeach" target="_blank" rel="noopener">Tool</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="posters">
+          <h3>Conference posters</h3>
+          <ul class="poster-list">
+            <li><button class="poster-btn" type="button" data-src="content/posters/Xiropotamos_HSCBB2025_poster.pdf" data-title="CNNAMON, HSCBB 2025">
+              <svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 8h8M8 12h8M8 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="pt"><strong>CNNAMON:</strong> an interpretable CNN framework revealing regulatory motif insights and transcription factor dynamics<small>Hellenic Society for Computational Biology and Bioinformatics 2025</small></span>
+              <span class="pv">View poster</span></button></li>
+            <li><button class="poster-btn" type="button" data-src="content/posters/Xiropotamos_HSBMB2022_poster.pdf" data-title="aPEAch, HSBMB 2022">
+              <svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 8h8M8 12h8M8 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="pt"><strong>aPEAch:</strong> automated pipeline for the analysis of ATAC- and ChIP-seq data<small>Hellenic Society of Biochemistry and Molecular Biology 2022</small></span>
+              <span class="pv">View poster</span></button></li>
+          </ul>
+        </div>
+        <p class="lede" style="margin-top: 28px;">Full list and citations on <a href="https://scholar.google.com/citations?user=ixPioqYAAAAJ&hl=en" target="_blank" rel="noopener" style="color: var(--blue);">Google Scholar</a>.</p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="block">
+      <div class="wrap">
+        <h2 class="title">What I work with</h2>
+        <div class="skills">
+          <div>
+            <h3>Programming &amp; Scripting</h3>
+            <ul class="chips">
+              <li>Python</li><li>R</li><li>Bash/UNIX</li><li>SQL</li>
+              <li>Perl</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Data analysis</h3>
+            <ul class="chips">
+              <li>ChIP-seq</li>
+              <li>ATAC-seq</li>
+              <li>CUT&amp;RUN</li>
+              <li>RNA-seq (3', 5', total)</li>
+              <li>miRNA-seq</li>
+              <li>scRNA-seq</li>
+              <li>differential expression</li>
+              <li>Gene Regulatory Networks</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Software Engineering &amp; Reproducibility</h3>
+            <ul class="chips">
+              <li>Git</li><li>Docker</li><li>Packaging (PyPi development)</li>
+              <li>Snakemake</li><li>Conda</li><li>CI/CD</li><li>remote analysis (SSH)</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Machine Learning</h3>
+            <ul class="chips">
+              <li>TensorFlow</li>
+              <li>Keras</li>
+              <li>Scikit-learn</li>
+              <li>CNNs</li>
+              <li>Explainable AI</li>
+              <li>XGBoost</li>
+              <li>Clustering</li>
+            </ul>
+          </div>
+          
+        </div>
+
+        <div class="extras">
+          <div>
+            <h3>Awards</h3>
+            <ul>
+              <li><strong>2nd place</strong>, AI-hub competition, University of Patras (2022) - "Modelling the chromatin state with CNNs"</li>
+              <li><strong>3rd place</strong>, XMANAI Hackathon, on a project related to Fairness in AI (2023) - Fairness in AI via explainability</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Languages</h3>
+            <ul>
+              <li><strong>Greek:</strong> native </li>
+              <li><strong>English:</strong> C1 </li>
+              <li><strong>German:</strong> B1 </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="block contact">
+      <div class="wrap"><div class="panel">
+        <h2 class="title">Get in touch</h2>
+        <p class="lede">Based in Athens. Always happy to hear from you—whether it's about a project, a question, or a potential collaboration.</p>
+        <a class="mail" href="mailto:panosxirop4@gmail.com">panosxirop4@gmail.com</a>
+        <div class="contact-row">
+          <button class="copy" type="button" data-copy="panosxirop4@gmail.com">Copy email</button>
+          <a class="copy" href="content/CV_Xiropotamos.pdf" target="_blank" rel="noopener" style="text-decoration:none;">Download CV</a>
+          <div class="socials" style="margin-left: 14px;">
+            <a href="https://github.com/panosxirop" target="_blank" rel="noopener">GITHUB</a>
+            <a href="https://scholar.google.com/citations?user=ixPioqYAAAAJ&hl=en" target="_blank" rel="noopener">SCHOLAR</a>
+            <a href="https://www.linkedin.com/in/panagiotis-xiropotamos-b416bb203" target="_blank" rel="noopener">LINKEDIN</a>
+          </div>
+        </div>
+      </div></div>
+    </section>
+  </main>
+
+  <dialog id="poster-modal" aria-labelledby="pm-title">
+    <div class="pm-bar"><span id="pm-title"></span><a id="pm-open" target="_blank" rel="noopener">Open in new tab</a><button id="pm-close" type="button" aria-label="Close">&times;</button></div>
+    <div class="pm-body" id="pm-body"></div>
+  </dialog>
+
+  <footer>
+    <div class="wrap">&copy; 2026 Panagiotis Xiropotamos</div>
+  </footer>
+
+  <script>
+    /* ---------- Active nav link ---------- */
+    (function () {
+      const links = [...document.querySelectorAll('.nav-links a')];
+      const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            links.forEach(a => a.classList.remove('active'));
+            const a = map.get(e.target.id);
+            if (a) a.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+    })();
+
+    /* ---------- Copy email ---------- */
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = 'Copy email'; }, 1800);
+        } catch (err) {
+          window.location.href = 'mailto:' + btn.dataset.copy;
+        }
+      });
+    });
+
+    /* ---------- Metro map ---------- */
+    (function () {
+      const metro = document.getElementById('metro');
+      const svg = document.getElementById('metro-svg');
+      const nowEl = metro.querySelector('.now');
+      const cards = [...metro.querySelectorAll('.card')];
+      const byId = Object.fromEntries(cards.map(c => [c.dataset.id, c]));
+      const mobileQuery = window.matchMedia('(max-width: 860px)');
+      const BG = '#0e0e10';
+      const TRUNK = '#71717a';
+
+      // Time scale (desktop): months counted from Sep 2018. One month = K pixels.
+      const K = 22;          // px per month
+      const TOP = 64;        // y of "now"
+      const TNOW = 99;       // end of Nov 2026
+      const GAP = 22;        // min space between cards in a column
+      const ANCH = 33;       // distance from card top to its station dot
+
+      const monthIndex = s => { const [y, m] = s.split('-').map(Number); return (y - 2018) * 12 + (m - 9); };
+      const yOf = t => TOP + (TNOW - t) * K;
+      const curveH = len => Math.max(10, Math.min(30, len / 2.2));
+
+      cards.forEach(c => {
+        c.style.setProperty('--c', c.dataset.color);
+        c._s = monthIndex(c.dataset.start);
+        c._e = monthIndex(c.dataset.end) + 1;
+        c._side = c.classList.contains('left') ? 'left' : 'right';
+      });
+
+      let hoverId = null, openId = null, S = null, queued = false;
+
+      /* Place the cards, return the geometry the drawing needs */
+      function layout() {
+        const mobile = mobileQuery.matches;
+        const W = metro.clientWidth;
+        const track = mobile ? 100 : 380;
+        const cx = mobile ? 14 : W / 2;
+        const lanes = mobile
+          ? { L1: 34, R1: 52, R2: 70, R3: 88 }
+          : { L1: cx - 86, R1: cx + 86, R2: cx + 128, R3: cx + 170 };
+        let maxBottom = 0;
+
+        if (mobile) {
+          let y = 64;
+          cards.forEach(c => {
+            c.style.left = track + 'px';
+            c.style.width = (W - track) + 'px';
+            c.style.top = y + 'px';
+            c._anchor = y + ANCH; c._node = c._anchor; c._nodeY = c._anchor; c._edge = track;
+            y += c.offsetHeight + 28;
+            maxBottom = y - 28;
+          });
+        } else {
+          const colW = Math.min(440, cx - track / 2);
+          const bottoms = { left: -1e9, right: -1e9 };
+          cards.forEach(c => {
+            const yE = yOf(c._e), yS = yOf(c._s), h = curveH(yS - yE);
+            const lo = yE + h + 4, hi = yS - h - 4;
+            c._h = h; c._lo = lo; c._hi = hi;
+            c._node = lo <= hi ? lo : (yE + yS) / 2;   // preferred spot: on the branch, just below where it forks off
+          });
+          // stations on short branches claim their spot first; long branches can slide down to meet a pushed card
+          const rank = c => c._node + (c._hi - c._lo > 60 ? 15 : 0);
+          [...cards].sort((a, b) => rank(a) - rank(b)).forEach(c => {
+            const side = c._side;
+            const edge = side === 'left' ? cx - track / 2 : cx + track / 2;
+            c.style.width = colW + 'px';
+            c.style.left = (side === 'left' ? edge - colW : edge) + 'px';
+            const top = Math.max(c._node - ANCH, bottoms[side] + GAP);  // pushed down if the column is crowded
+            c.style.top = top + 'px';
+            c._anchor = top + ANCH; c._edge = edge;
+            // slide the station along its branch toward the card so the link stays short
+            c._nodeY = c._lo <= c._hi ? Math.min(c._hi, Math.max(c._lo, c._anchor)) : c._node;
+            bottoms[side] = top + c.offsetHeight;
+            maxBottom = Math.max(maxBottom, bottoms[side]);
+          });
+        }
+
+        const topY = mobile ? nowEl.offsetTop + nowEl.offsetHeight / 2 : nowEl.offsetTop + nowEl.offsetHeight;
+        const H = mobile ? maxBottom + 90 : Math.max(maxBottom + 40, yOf(0) + 80);
+        const endY = mobile ? H - 40 : yOf(0);
+        metro.style.height = H + 'px';
+        return { mobile, W, H, cx, lanes, topY, endY };
+      }
+
+      function branchPath(cx, lx, top, bot, hT, hB) {
+        return `M${cx} ${top} C${cx} ${top + hT * .6} ${lx} ${top + hT * .4} ${lx} ${top + hT} ` +
+               `L${lx} ${bot - hB} C${lx} ${bot - hB * .4} ${cx} ${bot - hB * .6} ${cx} ${bot}`;
+      }
+
+      function draw(s) {
+        const { mobile, W, H, cx, lanes, topY, endY } = s;
+        const active = openId || hoverId;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        let out = '';
+
+        // main line
+        out += `<path d="M${cx} ${topY} L${cx} ${endY}" stroke="${TRUNK}" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+        out += `<path id="lit" d="M${cx} ${topY} L${cx} ${topY}" stroke="#f2f2f3" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+        if (mobile) {
+          out += `<line x1="${cx}" y1="${topY}" x2="${nowEl.offsetLeft}" y2="${topY}" stroke="${TRUNK}" stroke-width="2" stroke-dasharray="3 5"/>`;
+        }
+
+        // branch geometry
+        const geo = cards.map(c => {
+          const lane = c.dataset.lane, lx = s.lanes[lane];
+          let top, bot, hT, hB;
+          if (mobile) {
+            const last = byId[c.dataset.to || c.dataset.id];
+            top = c._anchor - 44; bot = last._anchor + 56; hT = 44; hB = 56;
+          } else {
+            top = yOf(c._e); bot = yOf(c._s); hT = hB = c._h;
+          }
+          return { c, lx, top, bot, hT, hB, side: lane[0] === 'L' ? 'left' : 'right' };
+        });
+
+        // year ticks (desktop): label goes on whichever side has no branch curve nearby
+        if (!mobile) {
+          for (let yr = 2019; yr <= 2026; yr++) {
+            const t = (yr - 2018) * 12 - 8;
+            const y = yOf(t);
+            const clash = side => geo.some(g => g.side === side && (Math.abs(g.top - y) < 26 || Math.abs(g.bot - y) < 26));
+            out += `<line x1="${cx - 7}" y1="${y}" x2="${cx + 7}" y2="${y}" stroke="rgba(242,242,243,.4)" stroke-width="2"/>`;
+            const side = !clash('left') ? 'left' : (!clash('right') ? 'right' : null);
+            if (side) {
+              const x = side === 'left' ? cx - 14 : cx + 14;
+              out += `<text x="${x}" y="${y + 4}" text-anchor="${side === 'left' ? 'end' : 'start'}" fill="rgba(242,242,243,.5)" font-family="IBM Plex Mono, monospace" font-size="12">${yr}</text>`;
+            }
+          }
+        }
+
+        // terminus stations
+        out += `<circle cx="${cx}" cy="${topY}" r="7" fill="${BG}" stroke="${TRUNK}" stroke-width="4"/>`;
+        out += `<circle cx="${cx}" cy="${endY}" r="7" fill="${BG}" stroke="${TRUNK}" stroke-width="4"/>`;
+        out += `<text x="${cx + 18}" y="${endY + 5}" fill="rgba(242,242,243,.55)" font-family="IBM Plex Mono, monospace" font-size="13">Sep 2018</text>`;
+
+        // branches
+        geo.forEach(({ c, lx, top, bot, hT, hB, side }) => {
+          const color = c.dataset.color;
+          const ay = c._anchor, ex = c._edge;
+          let ny = c._nodeY;
+          let conn;
+          if (Math.abs(ay - ny) < 6) {
+            ny = ay;
+            conn = `M${lx} ${ay} H${ex}`;
+          } else {
+            // card was pushed down by a neighbour: route the station link around the corner
+            const corridor = side === 'left' ? ex + 14 : ex - 14;
+            conn = `M${lx} ${ny} H${corridor} V${ay} H${ex}`;
+          }
+          out += `<g class="branch${active === c.dataset.id ? ' on' : ''}" data-id="${c.dataset.id}">` +
+            `<path d="${branchPath(cx, lx, top, bot, hT, hB)}" stroke="${color}" stroke-width="4" fill="none" stroke-linecap="round"/>` +
+            `<path d="${conn}" stroke="${color}" stroke-width="2" stroke-dasharray="3 5" fill="none" stroke-linejoin="round"/>` +
+            `<circle class="node" cx="${lx}" cy="${ny}" r="8" fill="${BG}" stroke="${color}" stroke-width="4"/>` +
+            `</g>`;
+        });
+
+        out += `<g id="train"><circle r="13" fill="#f2f2f3" fill-opacity=".18"/><circle r="6" fill="#f2f2f3"/></g>`;
+
+        svg.classList.toggle('has-active', !!active);
+        svg.innerHTML = out;
+        updateProgress();
+      }
+
+      function updateProgress() {
+        if (!S) return;
+        const mr = metro.getBoundingClientRect();
+        const y = Math.min(S.endY, Math.max(S.topY, window.innerHeight * 0.5 - mr.top));
+        const lit = svg.querySelector('#lit');
+        const train = svg.querySelector('#train');
+        if (lit) lit.setAttribute('d', `M${S.cx} ${S.topY} L${S.cx} ${y}`);
+        if (train) train.setAttribute('transform', `translate(${S.cx} ${y})`);
+      }
+
+      function applyActive() {
+        const active = openId || hoverId;
+        svg.classList.toggle('has-active', !!active);
+        svg.querySelectorAll('.branch').forEach(g => g.classList.toggle('on', g.dataset.id === active));
+      }
+
+      function update() { queued = false; S = layout(); draw(S); }
+      function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+      function setOpen(card, open) {
+        card.classList.toggle('open', open);
+        const btn = card.querySelector('.toggle');
+        btn.setAttribute('aria-expanded', String(open));
+        btn.querySelector('.tg-text').textContent = open ? 'Hide details' : 'Show details';
+      }
+
+      function toggle(card) {
+        const willOpen = !card.classList.contains('open');
+        cards.forEach(c => setOpen(c, false));
+        if (willOpen) setOpen(card, true);
+        openId = willOpen ? card.dataset.id : null;
+        applyActive();
+        schedule();
+      }
+
+      cards.forEach(card => {
+        card.addEventListener('click', e => {
+          if (e.target.closest('a')) return;
+          e.stopPropagation();
+          toggle(card);
+        });
+        card.addEventListener('mouseenter', () => { hoverId = card.dataset.id; applyActive(); });
+        card.addEventListener('mouseleave', () => { hoverId = null; applyActive(); });
+        card.addEventListener('focusin', () => { hoverId = card.dataset.id; applyActive(); });
+        card.addEventListener('focusout', () => { hoverId = null; applyActive(); });
+      });
+
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.card') && openId) {
+          cards.forEach(c => setOpen(c, false));
+          openId = null;
+          applyActive();
+          schedule();
+        }
+      });
+
+      // re-layout whenever a card grows (opening), the width changes, or fonts load
+      const ro = new ResizeObserver(schedule);
+      ro.observe(metro);
+      cards.forEach(c => ro.observe(c));
+      window.addEventListener('resize', schedule);
+      window.addEventListener('scroll', () => requestAnimationFrame(updateProgress), { passive: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+      update();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* scroll progress in the nav */
+      const bar = document.querySelector('.progress i');
+      const prog = () => { const h = document.documentElement.scrollHeight - innerHeight; const p = h > 0 ? scrollY / h * 100 : 0; bar.style.clipPath = `inset(0 ${100 - p}% 0 0)`; };
+      addEventListener('scroll', prog, { passive: true }); prog();
+
+      /* portrait parallax */
+      const pt = document.querySelector('.portrait'), img = pt && pt.querySelector('img');
+      if (img && !rm) {
+        pt.addEventListener('pointermove', e => { const r = pt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; img.style.transform = `translate(${-x * 18}px, ${-y * 18}px) scale(1.08)`; });
+        pt.addEventListener('pointerleave', () => { img.style.transform = ''; });
+      }
+
+      /* cursor spotlight on cards */
+      document.querySelectorAll('.focus article, .skills > div, .proj').forEach(el => el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }));
+
+      /* one-time staggered reveal */
+      if (!rm) {
+        const io = new IntersectionObserver(es => es.forEach(e => {
+          if (!e.isIntersecting) return;
+          const el = e.target; el.classList.add('in'); io.unobserve(el);
+          setTimeout(() => el.classList.remove('rv', 'in'), 1400);
+        }), { threshold: .12 });
+        document.querySelectorAll('.focus article, .proj, .pub, .skills > div, .extras > div, .posters, .panel').forEach((el, i) => {
+          el.classList.add('rv'); el.style.setProperty('--d', (i % 4) * 90 + 'ms'); io.observe(el);
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    /* ---------- Background: concentric segments that blink faintly ---------- */
+    (function () {
+      const base = document.getElementById('bg-base'), tw = document.getElementById('bg-twinkle');
+      if (!base) return;
+      const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const bx = base.getContext('2d'), tx = tw.getContext('2d');
+      const pal = [[251, 146, 60], [253, 186, 116], [161, 161, 170], [249, 115, 22], [56, 189, 248]];
+      let seed = 11; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+      let segs = [], blink = [], cx = 0, cy = 0, dpr = 1;
+
+      const stroke = (ctx, s, a) => { ctx.strokeStyle = `rgba(${s.c[0]},${s.c[1]},${s.c[2]},${a})`; ctx.lineWidth = s.w; ctx.beginPath(); ctx.arc(cx, cy, s.r, s.a0, s.a1); ctx.stroke(); };
+
+      function build() {
+        dpr = Math.min(devicePixelRatio || 1, 1.5);
+        const W = innerWidth, H = innerHeight;
+        [base, tw].forEach(c => { c.width = W * dpr; c.height = H * dpr; });
+        bx.setTransform(dpr, 0, 0, dpr, 0, 0); tx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cx = W * .74; cy = H * .38; seed = 11; segs = [];
+        const R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy));
+        for (let r = 70; r < R; r += 26) {
+          const w = 3 + rnd() * 8; let a = rnd() * 6.28; const end = a + 6.28;
+          while (a < end) {
+            const len = (rnd() < .18 ? w : 2 + rnd() * 26) / r, gap = (2 + rnd() * 10) / r;
+            if (rnd() < .8) segs.push({ r, a0: a, a1: a + len, w, c: pal[rnd() < .04 ? 4 : (rnd() * 4 | 0)], al: .05 + rnd() * .07 });
+            a += len + gap;
+          }
+        }
+        bx.clearRect(0, 0, W, H); segs.forEach(s => stroke(bx, s, s.al));
+        blink = Array.from({ length: 90 }, () => ({ s: segs[rnd() * segs.length | 0], ts: -rnd() * 4000, d: 2200 + rnd() * 3200 }));
+      }
+
+      let last = 0;
+      function loop(t) {
+        requestAnimationFrame(loop);
+        if (document.hidden || t - last < 33) return; last = t;
+        tx.clearRect(0, 0, innerWidth, innerHeight);
+        blink.forEach(b => {
+          const k = (t - b.ts) / b.d;
+          if (k > 1) { b.s = segs[rnd() * segs.length | 0]; b.ts = t + rnd() * 1500; b.d = 2200 + rnd() * 3200; return; }
+          if (k < 0) return;
+          stroke(tx, b.s, Math.sin(Math.PI * k) ** 2 * .5);
+        });
+      }
+      build(); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(build, 150); });
+      if (!rm) requestAnimationFrame(loop);
+    })();
+
+    /* ---------- Poster viewer ---------- */
+    (function () {
+      const dlg = document.getElementById('poster-modal');
+      if (!dlg || !dlg.showModal) return;
+      const body = document.getElementById('pm-body'), title = document.getElementById('pm-title'), open = document.getElementById('pm-open');
+      document.querySelectorAll('.poster-btn').forEach(b => b.addEventListener('click', () => {
+        const src = b.dataset.src; title.textContent = b.dataset.title; open.href = src; body.innerHTML = '';
+        if (/\.pdf($|[?#])/i.test(src)) {
+          const f = document.createElement('iframe'); f.src = src + '#view=FitH'; f.title = b.dataset.title; body.appendChild(f);
+        } else {
+          const im = document.createElement('img'); im.alt = b.dataset.title;
+          im.onerror = () => { body.innerHTML = '<p class="pm-miss">This poster is not available yet.</p>'; };
+          im.src = src; body.appendChild(im);
+        }
+        dlg.showModal();
+      }));
+      document.getElementById('pm-close').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', () => { body.innerHTML = ''; });
+    })();
+  </script>
+</body>
+</html>
